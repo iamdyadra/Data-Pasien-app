@@ -1,0 +1,7 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.ProjectAkhirRivaldi" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <!-- Gunakan DayNight agar otomatis adaptif -->
+        <item name="android:textColorPrimary">@color/textColorPrimary</item>
+    </style>
+</resources>
