@@ -1,4 +1,4 @@
-package com.ahmdrv.project_akhir_rivaldi;
+package com.dyadra.Project_Akhir_DyadraYusufMaulana;
 
 import android.content.Context;
 
@@ -21,6 +21,6 @@ public class ExampleInstrumentedTest {
     public void useAppContext() {
         // Context of the app under test.
         Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        assertEquals("com.ahmdrv.project_akhir_rivaldi", appContext.getPackageName());
+        assertEquals("com.dyadra.Project_Akhir_DyadraYusufMaulana", appContext.getPackageName());
     }
 }

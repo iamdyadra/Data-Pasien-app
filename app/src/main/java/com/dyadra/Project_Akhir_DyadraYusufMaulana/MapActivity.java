@@ -1,9 +1,8 @@
-package com.ahmdrv.project_akhir_rivaldi;
+package com.dyadra.Project_Akhir_DyadraYusufMaulana;
 
 import android.Manifest;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.ImageButton;
 import android.widget.Toast;
 

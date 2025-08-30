@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "project_akhir_rivaldi_06tple014"
+rootProject.name = "Project_Akhir_DyadraYusufMaulana"
 include(":app")
  

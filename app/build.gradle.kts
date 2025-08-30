@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace = "com.ahmdrv.project_akhir_rivaldi"
+    namespace = "com.dyadra.Project_Akhir_DyadraYusufMaulana"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.ahmdrv.project_akhir_rivaldi"
+        applicationId = "com.dyadra.Project_Akhir_DyadraYusufMaulana"
         minSdk = 25
         targetSdk = 35
         versionCode = 1

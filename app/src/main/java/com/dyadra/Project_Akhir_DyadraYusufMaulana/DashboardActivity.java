@@ -1,4 +1,4 @@
-package com.ahmdrv.project_akhir_rivaldi;
+package com.dyadra.Project_Akhir_DyadraYusufMaulana;
 
 import android.content.Intent;
 
@@ -6,14 +6,9 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.Toast;
-
-import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.drawerlayout.widget.DrawerLayout;
 
 public class DashboardActivity extends androidx.appcompat.app.AppCompatActivity {
     private androidx.drawerlayout.widget.DrawerLayout drawerLayout;
@@ -24,7 +19,7 @@ public class DashboardActivity extends androidx.appcompat.app.AppCompatActivity 
 
     private String[] drawerItems = {
             "Dashboard",
-            "Data Buku",     // ✅ Item baru untuk CRUD buku
+            "Data Pasien",     // ✅ Item baru untuk CRUD buku
             "Profil",
             "Pengaturan",
             "Keluar"
@@ -51,8 +46,8 @@ public class DashboardActivity extends androidx.appcompat.app.AppCompatActivity 
                 case 0: // Beranda
                     startActivity(new Intent(DashboardActivity.this, DashboardActivity.class));
                     break;
-                case 1: // Buku
-                    startActivity(new Intent(DashboardActivity.this, BukuActivity.class));
+                case 1: // Pasien
+                    startActivity(new Intent(DashboardActivity.this, DataPasienActivity.class));
                     break;
                 case 2: // Profil
                     startActivity(new Intent(DashboardActivity.this, DashboardActivity.class));

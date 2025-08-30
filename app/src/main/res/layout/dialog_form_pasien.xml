@@ -1,0 +1,74 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:padding="24dp"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <!-- Nama Pasien -->
+    <EditText
+        android:id="@+id/inputNama"
+        android:hint="Nama Pasien"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="?attr/colorPrimary"
+        android:inputType="textPersonName"
+        android:drawableStart="@android:drawable/ic_menu_myplaces"
+        android:drawablePadding="8dp"
+        android:padding="12dp" />
+
+    <!-- Alamat -->
+    <EditText
+        android:id="@+id/inputAlamat"
+        android:hint="Alamat"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="?attr/colorPrimary"
+        android:inputType="textPostalAddress"
+        android:drawableStart="@android:drawable/ic_menu_compass"
+        android:drawablePadding="8dp"
+        android:padding="12dp"
+        android:layout_marginTop="12dp" />
+
+    <!-- Jenis Kelamin -->
+    <EditText
+        android:id="@+id/inputJenisKelamin"
+        android:hint="Jenis Kelamin (L/P)"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="?attr/colorPrimary"
+        android:inputType="text"
+        android:drawableStart="@android:drawable/ic_menu_sort_by_size"
+        android:drawablePadding="8dp"
+        android:padding="12dp"
+        android:layout_marginTop="12dp" />
+
+    <!-- Tanggal Lahir -->
+    <EditText
+        android:id="@+id/inputTanggalLahir"
+        android:hint="Tanggal Lahir (YYYY-MM-DD)"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="?attr/colorPrimary"
+        android:clickable="true"
+        android:focusable="false"
+        android:inputType="none"
+        android:drawableStart="@android:drawable/ic_menu_month"
+        android:drawablePadding="8dp"
+        android:padding="12dp" />
+
+    <!-- Keluhan -->
+    <EditText
+        android:id="@+id/inputKeluhan"
+        android:hint="Keluhan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="?attr/colorPrimary"
+        android:inputType="textMultiLine"
+        android:minLines="2"
+        android:drawableStart="@android:drawable/ic_menu_info_details"
+        android:drawablePadding="8dp"
+        android:padding="12dp" />
+
+</LinearLayout>
