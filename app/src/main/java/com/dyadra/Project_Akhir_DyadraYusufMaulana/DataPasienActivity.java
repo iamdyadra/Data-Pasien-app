@@ -34,7 +34,7 @@ public class DataPasienActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_pasien); // ← pastikan layout ini sudah diganti
+        setContentView(R.layout.activity_pasien);
 
         SearchView searchView = findViewById(R.id.searchView);
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
@@ -68,7 +68,7 @@ public class DataPasienActivity extends AppCompatActivity {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle(editIndex == null ? "Tambah Pasien" : "Edit Pasien");
 
-        View view = getLayoutInflater().inflate(R.layout.dialog_form_pasien, null); // ← layout form pasien
+        View view = getLayoutInflater().inflate(R.layout.dialog_form_pasien, null);
 
         EditText inputNama = view.findViewById(R.id.inputNama);
         EditText inputAlamat = view.findViewById(R.id.inputAlamat);
@@ -90,9 +90,10 @@ public class DataPasienActivity extends AppCompatActivity {
 
             DatePickerDialog datePickerDialog = new DatePickerDialog(DataPasienActivity.this,
                     (view1, year1, monthOfYear, dayOfMonth) -> {
-                        String date = String.format(Locale.getDefault(), "%04d-%02d-%02d", year1, monthOfYear + 1, dayOfMonth);
+                        String date = String.format(Locale.US, "%04d-%02d-%02d", year1, monthOfYear + 1, dayOfMonth);
                         inputTanggalLahir.setText(date);
                     }, year, month, day);
+            datePickerDialog.getDatePicker().setMaxDate(System.currentTimeMillis());
             datePickerDialog.show();
         });
 
@@ -118,6 +119,12 @@ public class DataPasienActivity extends AppCompatActivity {
                     Toast.makeText(this, "Isi semua kolom!", Toast.LENGTH_SHORT).show();
                     return;
                 }
+
+                if (!jk.equalsIgnoreCase("L") && !jk.equalsIgnoreCase("P")) {
+                    Toast.makeText(this, "Jenis kelamin diisi L atau P", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                jk = jk.toUpperCase(Locale.ROOT);
 
                 boolean success;
                 if (editIndex == null) {

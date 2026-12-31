@@ -15,13 +15,10 @@ public class DashboardActivity extends androidx.appcompat.app.AppCompatActivity 
     private ListView navList;
     private ImageView menuButton;
 
-    ImageView sensor;
-
     private String[] drawerItems = {
             "Dashboard",
-            "Data Pasien",     // ✅ Item baru untuk CRUD buku
-            "Profil",
-            "Pengaturan",
+            "Data Pasien",
+            "Maps",
             "Keluar"
     };
 
@@ -33,9 +30,6 @@ public class DashboardActivity extends androidx.appcompat.app.AppCompatActivity 
         drawerLayout = findViewById(R.id.drawer_layout);
         navList = findViewById(R.id.nav_list);
         menuButton = findViewById(R.id.menu_button);
-        sensor = findViewById(R.id.sensor);
-
-        String currentActivity = getClass().getSimpleName();
 
         navList.setAdapter(new ArrayAdapter<>(this,
                 android.R.layout.simple_list_item_1, drawerItems));
@@ -43,20 +37,16 @@ public class DashboardActivity extends androidx.appcompat.app.AppCompatActivity 
         //list view pada nav bar
         navList.setOnItemClickListener((parent, view, position, id) -> {
             switch (position) {
-                case 0: // Beranda
-                    startActivity(new Intent(DashboardActivity.this, DashboardActivity.class));
+                case 0: // Dashboard, sudah di halaman ini
                     break;
-                case 1: // Pasien
-                    startActivity(new Intent(DashboardActivity.this, DataPasienActivity.class));
+                case 1:
+                    startActivity(new Intent(this, DataPasienActivity.class));
                     break;
-                case 2: // Profil
-                    startActivity(new Intent(DashboardActivity.this, DashboardActivity.class));
+                case 2:
+                    startActivity(new Intent(this, MapActivity.class));
                     break;
-                case 3: // Pengaturan
-                    startActivity(new Intent(DashboardActivity.this, MainActivity.class));
-                    break;
-                case 4: // Keluar
-                    logout(); // atau tampilkan dialog keluar/log out
+                case 3:
+                    logout();
                     break;
                 default:
                     Toast.makeText(this, "Menu tidak dikenali", Toast.LENGTH_SHORT).show();
@@ -75,20 +65,12 @@ public class DashboardActivity extends androidx.appcompat.app.AppCompatActivity 
         editor.clear();
         editor.apply();
 
+        startActivity(new Intent(this, MainActivity.class));
         finish();
     }
 
-    public void onFeature1Click(View view) {
-//        Toast.makeText(this, "Fitur Info diklik", Toast.LENGTH_SHORT).show();
-
-        //pindah ke activit sensor
-        sensor.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(DashboardActivity.this, SensorActivity.class);
-                startActivity(intent);
-            }
-        });
+    public void onPasienClick(View view) {
+        startActivity(new Intent(this, DataPasienActivity.class));
     }
 
     public void onMapClick(View view)

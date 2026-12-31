@@ -42,7 +42,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-    // ✅ Tambah pasien
+    // Tambah pasien
     public boolean insertPasien(String nama, String alamat, String jenisKelamin, String tanggalLahir, String keluhan) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
@@ -56,13 +56,13 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return result != -1;
     }
 
-    // ✅ Ambil semua data pasien
+    // Ambil semua data pasien
     public Cursor getAllPasien() {
         SQLiteDatabase db = this.getReadableDatabase();
         return db.rawQuery("SELECT * FROM " + TABLE_NAME + " ORDER BY " + COL_ID + " DESC", null);
     }
 
-    // ✅ Update data pasien
+    // Update data pasien
     public boolean updatePasien(int id, String nama, String alamat, String jenisKelamin, String tanggalLahir, String keluhan) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
@@ -76,7 +76,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return result > 0;
     }
 
-    // ✅ Hapus data pasien
+    // Hapus data pasien
     public boolean deletePasien(int id) {
         SQLiteDatabase db = this.getWritableDatabase();
         int result = db.delete(TABLE_NAME, COL_ID + "=?", new String[]{String.valueOf(id)});

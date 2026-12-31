@@ -20,7 +20,6 @@ import com.google.android.gms.location.LocationServices;
 import org.osmdroid.api.IMapController;
 import org.osmdroid.config.Configuration;
 import org.osmdroid.tileprovider.tilesource.OnlineTileSourceBase;
-import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
 import org.osmdroid.util.GeoPoint;
 import org.osmdroid.util.MapTileIndex;
 import org.osmdroid.views.MapView;
@@ -67,9 +66,6 @@ public class MapActivity extends AppCompatActivity {
             }
         });
 
-        map = findViewById(R.id.map);
-        map.setMultiTouchControls(true);
-
         if(!hasPermissions()){
             requestPermissions();
         }else{
@@ -88,7 +84,7 @@ public class MapActivity extends AppCompatActivity {
         ActivityCompat.requestPermissions(this,
                 new String[]{
                 Manifest.permission.ACCESS_FINE_LOCATION,
-                Manifest.permission.INTERNET
+                Manifest.permission.ACCESS_COARSE_LOCATION
         }, REQUEST_PERMISSIONS_REQUEST_CODE);
 
     }
@@ -98,9 +94,6 @@ public class MapActivity extends AppCompatActivity {
         IMapController mapController = map.getController();
         mapController.setZoom(15.0);
 
-        map.setTileSource(TileSourceFactory.DEFAULT_TILE_SOURCE); // default OSM
-
-        // Ganti ke ESRI Satellite
         map.setTileSource(new OnlineTileSourceBase(
                 "Esri Satellite",
                 1, 20, 256, "",
@@ -117,13 +110,6 @@ public class MapActivity extends AppCompatActivity {
         FusedLocationProviderClient fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
 
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            // TODO: Consider calling
-            //    ActivityCompat#requestPermissions
-            // here to request the missing permissions, and then overriding
-            //   public void onRequestPermissionsResult(int requestCode, String[] permissions,
-            //                                          int[] grantResults)
-            // to handle the case where the user grants the permission. See the documentation
-            // for ActivityCompat#requestPermissions for more details.
             return;
         }
 
@@ -133,13 +119,13 @@ public class MapActivity extends AppCompatActivity {
                         double latitude = location.getLatitude();
                         double longitude = location.getLongitude();
 
-                        GeoPoint currentPoint = new GeoPoint(latitude, longitude,8456);
+                        GeoPoint currentPoint = new GeoPoint(latitude, longitude);
 
                         // Contoh: atur peta ke posisi ini
                         map.getController().setCenter(currentPoint);
                         map.getController().setZoom(17.0);
                     } else {
-                        GeoPoint startPoint = new GeoPoint(-6.2088,106,8456);
+                        GeoPoint startPoint = new GeoPoint(-6.2088, 106.8456);
                         mapController.setCenter(startPoint);
                         map.getController().setZoom(15.0);
 
@@ -152,8 +138,7 @@ public class MapActivity extends AppCompatActivity {
 
     protected boolean hasPermissions()
     {
-        return ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
-                && ContextCompat.checkSelfPermission(this,Manifest.permission.INTERNET) == PackageManager.PERMISSION_GRANTED;
+        return ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
     }
 
     @Override
@@ -163,11 +148,11 @@ public class MapActivity extends AppCompatActivity {
 
         if(requestCode == REQUEST_PERMISSIONS_REQUEST_CODE){
             if(grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED){
-                Toast.makeText(this,"Permission granted",
+                Toast.makeText(this,"Izin lokasi diberikan",
                         Toast.LENGTH_SHORT).show();
                 setupMap();
             }else{
-                Toast.makeText(this,"Permission denied",Toast.LENGTH_SHORT).show();
+                Toast.makeText(this,"Izin lokasi ditolak",Toast.LENGTH_SHORT).show();
             }
         }
     }

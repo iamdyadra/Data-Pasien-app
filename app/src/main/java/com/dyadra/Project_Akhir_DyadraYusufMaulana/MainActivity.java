@@ -38,6 +38,8 @@ public class MainActivity extends AppCompatActivity {
         if (isLoggedIn && isSessionValid) {
             Intent dashboardIntent = new Intent(this,DashboardActivity.class);
             startActivity(dashboardIntent);
+            finish();
+            return;
         } else {
             SharedPreferences.Editor editor = sharedPref.edit();
             editor.clear();
@@ -68,9 +70,10 @@ public class MainActivity extends AppCompatActivity {
 
                Intent intent = new Intent(this, DashboardActivity.class);
                startActivity(intent);
+               finish();
 
            }else{
-               Toast.makeText(this,"Username atau password yang anda masukan tidak sesuai.",Toast.LENGTH_SHORT).show();
+               Toast.makeText(this,"Username atau password yang Anda masukkan tidak sesuai.",Toast.LENGTH_SHORT).show();
            }
        });
     }

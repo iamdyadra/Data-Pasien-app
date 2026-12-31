@@ -1,5 +1,3 @@
-// Lokasi file: com.dyadra.Project_Akhir_DyadraYusufMaulana.models.Pasien.java
-
 package com.dyadra.Project_Akhir_DyadraYusufMaulana.models;
 
 public class Pasien {

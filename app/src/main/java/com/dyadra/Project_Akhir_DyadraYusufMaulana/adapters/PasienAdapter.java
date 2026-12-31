@@ -48,7 +48,13 @@ public class PasienAdapter extends RecyclerView.Adapter<PasienAdapter.ViewHolder
         holder.textTanggalLahir.setText("Tanggal Lahir: " + pasien.getTanggalLahir());
         holder.textKeluhan.setText("Keluhan: " + pasien.getKeluhan());
 
-        holder.itemView.setOnClickListener(v -> listener.onItemClick(position));
+        // Posisi dibaca saat diklik, karena bisa bergeser setelah ada data yang dihapus.
+        holder.itemView.setOnClickListener(v -> {
+            int posisi = holder.getAdapterPosition();
+            if (posisi != RecyclerView.NO_POSITION) {
+                listener.onItemClick(posisi);
+            }
+        });
     }
 
     @Override
