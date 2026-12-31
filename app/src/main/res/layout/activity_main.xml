@@ -24,9 +24,20 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="24dp" />
 
+        <TextView
+            android:id="@+id/textPetunjuk"
+            android:text="Akun ini hanya tersimpan di perangkat ini."
+            android:gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone" />
+
         <EditText
             android:id="@+id/etUsername"
             android:hint="Username"
+            android:inputType="text"
+            android:maxLines="1"
             android:drawableStart="@android:drawable/ic_menu_myplaces"
             android:drawablePadding="10dp"
             android:layout_width="match_parent"

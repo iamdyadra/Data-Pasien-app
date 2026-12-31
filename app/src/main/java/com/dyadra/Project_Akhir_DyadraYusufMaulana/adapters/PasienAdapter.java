@@ -44,7 +44,7 @@ public class PasienAdapter extends RecyclerView.Adapter<PasienAdapter.ViewHolder
         holder.textId.setText("ID: " + pasien.getIdPasien());
         holder.textNama.setText("Nama: " + pasien.getNama());
         holder.textAlamat.setText("Alamat: " + pasien.getAlamat());
-        holder.textJenisKelamin.setText("Jenis Kelamin: " + pasien.getJenisKelamin());
+        holder.textJenisKelamin.setText("Jenis Kelamin: " + ("L".equals(pasien.getJenisKelamin()) ? "Laki-laki" : "Perempuan"));
         holder.textTanggalLahir.setText("Tanggal Lahir: " + pasien.getTanggalLahir());
         holder.textKeluhan.setText("Keluhan: " + pasien.getKeluhan());
 

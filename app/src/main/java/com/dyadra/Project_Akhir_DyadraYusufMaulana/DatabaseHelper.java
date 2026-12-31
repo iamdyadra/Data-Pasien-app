@@ -38,8 +38,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_NAME);
-        onCreate(db);
+        // Baru ada versi 1. Versi berikutnya cukup menambah perubahan di sini, tanpa menghapus data pasien.
     }
 
     // Tambah pasien

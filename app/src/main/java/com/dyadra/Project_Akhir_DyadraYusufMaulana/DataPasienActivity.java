@@ -6,12 +6,13 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.RadioGroup;
 import android.widget.SearchView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -25,11 +26,13 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
 
-public class DataPasienActivity extends AppCompatActivity {
+public class DataPasienActivity extends HalamanTerkunci {
     private RecyclerView recyclerView;
     private PasienAdapter adapter;
     private List<Pasien> daftarPasien;
     private DatabaseHelper dbHelper;
+    private TextView textKosong;
+    private String kataKunci = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,8 +60,8 @@ public class DataPasienActivity extends AppCompatActivity {
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapter);
 
-        daftarPasien.addAll(fetchPasienFromDatabase());
-        adapter.notifyDataSetChanged();
+        textKosong = findViewById(R.id.textKosong);
+        muatPasien();
 
         FloatingActionButton fab = findViewById(R.id.fabTambah);
         fab.setOnClickListener(v -> showFormDialog(null));
@@ -72,7 +75,7 @@ public class DataPasienActivity extends AppCompatActivity {
 
         EditText inputNama = view.findViewById(R.id.inputNama);
         EditText inputAlamat = view.findViewById(R.id.inputAlamat);
-        EditText inputJenisKelamin = view.findViewById(R.id.inputJenisKelamin);
+        RadioGroup inputJenisKelamin = view.findViewById(R.id.inputJenisKelamin);
         EditText inputTanggalLahir = view.findViewById(R.id.inputTanggalLahir);
         EditText inputKeluhan = view.findViewById(R.id.inputKeluhan);
 
@@ -101,7 +104,7 @@ public class DataPasienActivity extends AppCompatActivity {
             Pasien pasien = daftarPasien.get(editIndex);
             inputNama.setText(pasien.getNama());
             inputAlamat.setText(pasien.getAlamat());
-            inputJenisKelamin.setText(pasien.getJenisKelamin());
+            inputJenisKelamin.check("L".equals(pasien.getJenisKelamin()) ? R.id.radioL : R.id.radioP);
             inputTanggalLahir.setText(pasien.getTanggalLahir());
             inputKeluhan.setText(pasien.getKeluhan());
         }
@@ -111,21 +114,16 @@ public class DataPasienActivity extends AppCompatActivity {
             simpanButton.setOnClickListener(v -> {
                 String nama = inputNama.getText().toString().trim();
                 String alamat = inputAlamat.getText().toString().trim();
-                String jk = inputJenisKelamin.getText().toString().trim();
+                int pilihanJk = inputJenisKelamin.getCheckedRadioButtonId();
                 String tgl = inputTanggalLahir.getText().toString().trim();
                 String keluhan = inputKeluhan.getText().toString().trim();
 
-                if (nama.isEmpty() || alamat.isEmpty() || jk.isEmpty() || tgl.isEmpty() || keluhan.isEmpty()) {
+                if (nama.isEmpty() || alamat.isEmpty() || pilihanJk == -1 || tgl.isEmpty() || keluhan.isEmpty()) {
                     Toast.makeText(this, "Isi semua kolom!", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
-                if (!jk.equalsIgnoreCase("L") && !jk.equalsIgnoreCase("P")) {
-                    Toast.makeText(this, "Jenis kelamin diisi L atau P", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                jk = jk.toUpperCase(Locale.ROOT);
-
+                String jk = pilihanJk == R.id.radioL ? "L" : "P";
                 boolean success;
                 if (editIndex == null) {
                     success = dbHelper.insertPasien(nama, alamat, jk, tgl, keluhan);
@@ -135,9 +133,7 @@ public class DataPasienActivity extends AppCompatActivity {
                 }
 
                 if (success) {
-                    daftarPasien.clear();
-                    daftarPasien.addAll(fetchPasienFromDatabase());
-                    adapter.notifyDataSetChanged();
+                    muatPasien();
                     dialog.dismiss();
                 } else {
                     Toast.makeText(this, "Gagal menyimpan data", Toast.LENGTH_SHORT).show();
@@ -163,8 +159,7 @@ public class DataPasienActivity extends AppCompatActivity {
                                     int id = daftarPasien.get(index).getIdPasien();
                                     boolean success = dbHelper.deletePasien(id);
                                     if (success) {
-                                        daftarPasien.remove(index);
-                                        adapter.notifyItemRemoved(index);
+                                        muatPasien();
                                         Toast.makeText(this, "Pasien berhasil dihapus", Toast.LENGTH_SHORT).show();
                                     } else {
                                         Toast.makeText(this, "Gagal menghapus pasien", Toast.LENGTH_SHORT).show();
@@ -196,14 +191,20 @@ public class DataPasienActivity extends AppCompatActivity {
     }
 
     private void filterPasien(String keyword) {
-        List<Pasien> filtered = new ArrayList<>();
+        kataKunci = keyword.trim().toLowerCase(Locale.ROOT);
+        muatPasien();
+    }
+
+    /** Muat ulang daftar sesuai kata pencarian yang sedang dipakai. */
+    private void muatPasien() {
+        daftarPasien.clear();
         for (Pasien pasien : fetchPasienFromDatabase()) {
-            if (pasien.getNama().toLowerCase().contains(keyword.toLowerCase())) {
-                filtered.add(pasien);
+            if (pasien.getNama().toLowerCase(Locale.ROOT).contains(kataKunci)) {
+                daftarPasien.add(pasien);
             }
         }
-        daftarPasien.clear();
-        daftarPasien.addAll(filtered);
         adapter.notifyDataSetChanged();
+        textKosong.setText(kataKunci.isEmpty() ? "Belum ada data pasien" : "Pasien tidak ditemukan");
+        textKosong.setVisibility(daftarPasien.isEmpty() ? View.VISIBLE : View.GONE);
     }
 }

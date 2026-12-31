@@ -2,7 +2,6 @@ package com.dyadra.Project_Akhir_DyadraYusufMaulana;
 
 import android.content.Intent;
 
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -10,7 +9,7 @@ import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.Toast;
 
-public class DashboardActivity extends androidx.appcompat.app.AppCompatActivity {
+public class DashboardActivity extends HalamanTerkunci {
     private androidx.drawerlayout.widget.DrawerLayout drawerLayout;
     private ListView navList;
     private ImageView menuButton;
@@ -58,15 +57,9 @@ public class DashboardActivity extends androidx.appcompat.app.AppCompatActivity 
         menuButton.setOnClickListener(v -> drawerLayout.openDrawer(navList));
     }
 
-    protected void logout()
-    {
-        SharedPreferences sharedPref = getSharedPreferences("user_prefs", MODE_PRIVATE);
-        SharedPreferences.Editor editor = sharedPref.edit();
-        editor.clear();
-        editor.apply();
-
-        startActivity(new Intent(this, MainActivity.class));
-        finish();
+    protected void logout() {
+        new AkunManager(this).keluar();
+        keLogin();
     }
 
     public void onPasienClick(View view) {

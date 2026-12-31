@@ -23,6 +23,15 @@
         android:layout_above="@id/fabTambah"
         android:layout_marginTop="8dp" />
 
+    <TextView
+        android:id="@+id/textKosong"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:text="Belum ada data pasien"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
     <!-- Tombol Tambah -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabTambah"

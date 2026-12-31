@@ -2,10 +2,13 @@
 
 Aplikasi Android (Java) untuk mencatat data pasien di perangkat. Dibuat sebagai proyek akhir kuliah.
 
+![Halaman buat akun, dashboard, dan daftar pasien dengan data contoh](docs/tampilan.png)
+
 ## Fitur
 
 - Tambah, ubah, hapus, dan lihat data pasien. Data disimpan di SQLite di perangkat.
-- Pemeriksaan isian, misalnya jenis kelamin dan tanggal lahir.
+- Pencarian pasien berdasarkan nama.
+- Akun dibuat saat aplikasi pertama dibuka. Password disimpan sebagai hash, dan sesi berakhir setelah 1 jam.
 - Peta satelit (osmdroid dengan citra Esri) yang menampilkan lokasi pengguna.
 
 ## Menjalankan
@@ -19,13 +22,20 @@ Atau dari terminal:
 ./gradlew assembleDebug
 ```
 
-Login contoh: `admin` / `admin`.
+## Tes
+
+```bash
+./gradlew testDebugUnitTest
+```
+
+Tes berjalan di komputer dengan Robolectric, tanpa emulator.
 
 ## Struktur
 
 | Berkas | Isi |
 | --- | --- |
-| `MainActivity` | Login |
+| `MainActivity`, `AkunManager` | Buat akun, login, dan sesi |
+| `HalamanTerkunci` | Induk halaman yang butuh login |
 | `DashboardActivity` | Menu utama |
 | `DataPasienActivity`, `PasienAdapter` | Daftar dan form pasien |
 | `DatabaseHelper` | Penyimpanan SQLite |
@@ -33,5 +43,5 @@ Login contoh: `admin` / `admin`.
 
 ## Batasan
 
-- Akun login ditulis langsung di kode, jadi ini contoh dan bukan pengaman sungguhan.
 - Data tidak dienkripsi. Jangan dipakai untuk data pasien asli.
+- Akun tersimpan di satu perangkat, jadi password yang lupa tidak bisa dipulihkan.
