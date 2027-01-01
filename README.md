@@ -22,6 +22,16 @@ Atau dari terminal:
 ./gradlew assembleDebug
 ```
 
+## Akun demo
+
+Tidak ada akun bawaan. Saat aplikasi pertama dibuka, halaman **Buat akun** muncul. Untuk mencoba, pakai misalnya:
+
+| Username | Password |
+| --- | --- |
+| `petugas` | `pasien123` |
+
+Akunnya tersimpan di HP atau emulator itu saja. Kalau lupa password-nya, hapus data aplikasi di Pengaturan, lalu buat akun baru. Data pasiennya ikut terhapus.
+
 ## Tes
 
 ```bash
